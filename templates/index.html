@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OS Algorithm Simulator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">OS <span>Simulator</span></div>
+  <nav><a href="#pages">Page Replacement</a><a href="#disk">Disk Scheduling</a></nav>
+</header>
+<main class="container">
+  <section class="hero">
+    <p class="eyebrow">OPERATING SYSTEM MINI PROJECT</p>
+    <h1>Page Replacement &<br>Disk Scheduling Simulator</h1>
+    <p>Explore how operating systems manage memory pages and schedule disk requests. Enter values, run an algorithm, and understand every step.</p>
+    <div class="hero-tags"><span>FIFO · LRU · Optimal</span><span>FCFS · SSTF · SCAN · C-SCAN</span></div>
+  </section>
+
+  <section class="panel" id="pages">
+    <div class="section-heading"><div><p class="eyebrow">MODULE 01</p><h2>Page Replacement</h2><p>Simulate how pages are loaded into a limited number of memory frames.</p></div><span class="number">01</span></div>
+    <div class="form-grid">
+      <label>Page reference string<input id="pagesInput" value="1, 2, 3, 1, 4, 5" placeholder="Example: 1, 2, 3, 1, 4"></label>
+      <label>Number of frames<input id="framesInput" type="number" min="1" value="3"></label>
+      <label>Algorithm<select id="pageAlgorithm"><option>FIFO</option><option>LRU</option><option>OPTIMAL</option></select></label>
+    </div>
+    <button onclick="runPageReplacement()">Run page simulation</button>
+    <div id="pageResults" class="results" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="disk">
+    <div class="section-heading"><div><p class="eyebrow">MODULE 02</p><h2>Disk Scheduling</h2><p>Compare the order in which the disk head visits pending requests.</p></div><span class="number">02</span></div>
+    <div class="form-grid">
+      <label>Disk request queue<input id="queueInput" value="98, 183, 37, 122, 14, 124, 65, 67"></label>
+      <label>Initial head position<input id="headInput" type="number" min="0" value="53"></label>
+      <label>Maximum cylinder<input id="maxCylinder" type="number" min="1" value="199"></label>
+      <label>Algorithm<select id="diskAlgorithm"><option>FCFS</option><option>SSTF</option><option>SCAN</option><option>C-SCAN</option></select></label>
+      <label>Initial direction<select id="direction"><option value="right">Right (towards higher cylinders)</option><option value="left">Left (towards lower cylinders)</option></select></label>
+    </div>
+    <button onclick="runDiskScheduling()">Run disk simulation</button>
+    <div id="diskResults" class="results" aria-live="polite"></div>
+  </section>
+  <footer>Educational simulator · Built with Python Flask, HTML, CSS and JavaScript</footer>
+</main>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
